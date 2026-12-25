@@ -1,0 +1,68 @@
+{
+  "name": "flipmark",
+  "displayName": "Flipmark",
+  "description": "Flip a Markdown file between raw text and the full-width rendered preview, in the same tab.",
+  "publisher": "tsheaff",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tsheaff/flipmark.git"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "extensionKind": ["ui"],
+  "main": "./extension.js",
+  "files": ["extension.js"],
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "flipmark.showRendered",
+        "title": "Show Rendered Markdown",
+        "category": "Flipmark",
+        "icon": "$(book)"
+      },
+      {
+        "command": "flipmark.showRaw",
+        "title": "Show Raw Markdown",
+        "category": "Flipmark",
+        "icon": "$(code)"
+      },
+      {
+        "command": "flipmark.toggle",
+        "title": "Toggle Raw / Rendered",
+        "category": "Flipmark"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "flipmark.toggle",
+        "key": "ctrl+shift+v",
+        "mac": "cmd+shift+v",
+        "when": "resourceScheme == file && resourceExtname == .md && editorTextFocus && editorLangId == markdown && !isInDiffEditor"
+      },
+      {
+        "command": "flipmark.toggle",
+        "key": "ctrl+shift+v",
+        "mac": "cmd+shift+v",
+        "when": "resourceScheme == file && resourceExtname == .md && activeCustomEditorId == 'vscode.markdown.preview.editor' && !inputFocus && !terminalFocus && !sideBarFocus && !auxiliaryBarFocus"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "flipmark.showRaw",
+          "when": "resourceScheme == file && resourceExtname == .md && activeCustomEditorId == 'vscode.markdown.preview.editor'",
+          "group": "navigation@-100"
+        },
+        {
+          "command": "flipmark.showRendered",
+          "when": "resourceScheme == file && resourceExtname == .md && activeCustomEditorId != 'vscode.markdown.preview.editor' && !isInDiffEditor",
+          "group": "navigation@-100"
+        }
+      ]
+    }
+  }
+}
